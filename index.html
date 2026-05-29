@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Verification - Campus Event Portal</title>
+    <style>
+        /* --- CORE STYLING & VARIABLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* Ambient glow effect for presentation */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .login-container {
+            background-color: #020617; /* Slate 950 */
+            border: 1px solid #1e293b; /* Slate 800 */
+            padding: 35px 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .login-header h2 {
+            color: #10b981; /* Emerald 500 */
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        .login-header p {
+            color: #64748b; /* Slate 500 */
+            font-size: 14px;
+        }
+
+        /* FORM INPUT GRID */
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #94a3b8; /* Slate 400 */
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 11px 14px;
+            background-color: #0f172a;
+            border: 1px solid #334155; /* Slate 700 */
+            border-radius: 8px;
+            color: #f8fafc;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+        }
+
+        /* UTILITY LINK ROW (Forgot Password / Help) */
+        .utility-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .utility-row a, .footer-links a {
+            color: #10b981;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .utility-row a:hover, .footer-links a:hover {
+            color: #34d399; /* Emerald 400 */
+            text-decoration: underline;
+        }
+
+        .help-link {
+            color: #64748b !important;
+        }
+
+        /* PRIMARY ACTION BUTTON */
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(to right, #059669, #10b981);
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .login-btn:hover {
+            opacity: 0.93;
+        }
+
+        /* ACTION FOOTER */
+        .footer-links {
+            margin-top: 25px;
+            padding-top: 18px;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            min-height: 18px;
+            font-weight: 500;
+        }
+        
+        .error { color: #f43f5e; }     /* Rose 500 */
+        .success { color: #10b981; }   /* Emerald 500 */
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h2>Campus Event Portal</h2>
+            <p>Access your centralized portal dashboard</p>
+        </div>
+        
+        <form id="portalForm">
+            <div class="input-group">
+                <label for="registerNo">University Register Number</label>
+                <input type="text" id="registerNo" placeholder="e.g., 312221104001" required>
+            </div>
+
+            <div class="input-group">
+                <label for="username">Username / Email Address</label>
+                <input type="text" id="username" placeholder="username@college.edu" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Account Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="input-group">
+                <label for="referral">Friend Referral Code (Optional)</label>
+                <input type="text" id="referral" placeholder="e.g., REF-8840">
+            </div>
+
+            <div class="input-group">
+                <label for="role">Portal View Layer</label>
+                <select id="role">
+                    <option value="student">Student Registry</option>
+                    <option value="organizer">Club Coordinator</option>
+                    <option value="admin">Faculty Approver / Admin</option>
+                </select>
+            </div>
+            
+            <div class="utility-row">
+                <a href="#" onclick="handleUtilityAction('Forgot Password System Triggered')">Forgot Password?</a>
+                <a href="#" class="help-link" onclick="handleUtilityAction('Campus IT Help Desk Overlay Launched')">Need Help?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Authenticate Session</button>
+            
+            <p id="message" class="message"></p>
+        </form>
+
+        <div class="footer-links">
+            Don't have an account? <a href="#" onclick="handleUtilityAction('Redirecting to Account Registration View...')">Create New User</a>
+        </div>
+    </div>
+
+    <script>
+        // Form Submission Live Feedback Simulation
+        document.getElementById('portalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const registerNo = document.getElementById('registerNo').value;
+            const username = document.getElementById('username').value;
+            const role = document.getElementById('role').value;
+            const messageEl = document.getElementById('message');
+            
+            // Evaluator Demo Logic: Checks format lengths
+            if (registerNo.length < 5) {
+                messageEl.textContent = "Error: Invalid University Register Number format.";
+                messageEl.className = "message error";
+            } else {
+                messageEl.textContent = `Success! Register No: ${registerNo} verified as ${role.toUpperCase()}. Redirecting...`;
+                messageEl.className = "message success";
+            }
+        });
+
+        // Utility link action alert tracking for live presentation testing
+        function handleUtilityAction(actionName) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = actionName;
+            messageEl.className = "message success";
+        }
+    </script>
+</body>
+</html>
